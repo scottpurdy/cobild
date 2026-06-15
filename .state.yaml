@@ -1,0 +1,44 @@
+cobild_version: 1
+spec_digest: sha256:c9c4a5245537511708a05d7c2cebe1edcbc7089063322899da512cce4bc5c72e
+reconciled_at: '2026-06-15T00:10:44+00:00'
+summary: The core CoBILD package, MCP server, release docs, tests, packaging metadata,
+  license, and ignore rules implement the root specification.
+components:
+- name: brainstorming process guide
+  status: implemented
+  spec_section: MCP Server
+  files:
+  - src/cobild/process.py
+  - src/cobild/server.py
+- name: scope discovery
+  status: implemented
+  spec_section: Scope Model
+  files:
+  - src/cobild/scopes.py
+  - src/cobild/models.py
+- name: state model and validation
+  status: implemented
+  spec_section: State Model
+  files:
+  - src/cobild/models.py
+  - src/cobild/state.py
+- name: reconciliation lifecycle
+  status: implemented
+  spec_section: Reconciliation
+  files:
+  - src/cobild/reconcile.py
+- name: MCP tools and prompt
+  status: implemented
+  spec_section: MCP Server
+  files:
+  - src/cobild/server.py
+- name: open-source release surface
+  status: implemented
+  spec_section: Release Expectations
+  files:
+  - README.md
+  - LICENSE
+  - .gitignore
+  - pyproject.toml
+  - tests/test_cobild.py
+drift: []
