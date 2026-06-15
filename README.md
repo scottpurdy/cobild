@@ -16,18 +16,10 @@ implemented, what is missing, and where reality has drifted.
 
 ## Install
 
-For a published package:
+Run the MCP server directly from PyPI with `uvx`:
 
 ```sh
 uvx --from cobild cobild-mcp
-```
-
-For a local checkout:
-
-```sh
-cd /path/to/cobild
-uv sync
-uv run cobild-mcp
 ```
 
 ## Register With An Agent
@@ -39,16 +31,31 @@ run it with this command:
 uvx --from cobild cobild-mcp
 ```
 
-For Claude Code, after the package is published:
+For Claude Code:
 
 ```sh
 claude mcp add cobild -- uvx --from cobild cobild-mcp
 ```
 
-For local development from this repository:
+For Codex:
 
 ```sh
-claude mcp add cobild -- uv run --directory /path/to/cobild cobild-mcp
+codex mcp add cobild -- uvx --from cobild cobild-mcp
+```
+
+For Hermes Agent:
+
+```sh
+hermes mcp add cobild --command uvx --args --from cobild cobild-mcp
+```
+
+Or add the server directly to `~/.hermes/config.yaml`:
+
+```yaml
+mcp_servers:
+  cobild:
+    command: "uvx"
+    args: ["--from", "cobild", "cobild-mcp"]
 ```
 
 Generic MCP JSON configuration:
@@ -183,6 +190,20 @@ missing | incomplete | divergent | undocumented | stale-spec
 uv sync
 uv run pytest
 uv build
+```
+
+To run the MCP server from a local checkout:
+
+```sh
+uv run cobild-mcp
+```
+
+To register a local checkout with an agent:
+
+```sh
+claude mcp add cobild -- uv run --directory /path/to/cobild cobild-mcp
+codex mcp add cobild -- uv run --directory /path/to/cobild cobild-mcp
+hermes mcp add cobild --command uv --args run --directory /path/to/cobild cobild-mcp
 ```
 
 ## License
