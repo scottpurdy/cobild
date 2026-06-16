@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from .models import SPEC_FILENAME, Scope
+from .models import SPEC_FILENAME, STATE_FILENAME, Scope
 
 # Directories never considered part of any scope.
 DEFAULT_IGNORES = {
@@ -91,7 +91,7 @@ def scope_files(scope: Scope, all_scopes: list[Scope] | None = None) -> list[Pat
             and (d / n) not in nested
         ]
         for name in filenames:
-            if name == ".state.yaml" or name.startswith("."):
+            if name == STATE_FILENAME or name.startswith("."):
                 continue
             files.append(d / name)
     return sorted(files)

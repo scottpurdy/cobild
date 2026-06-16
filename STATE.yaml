@@ -1,8 +1,9 @@
 cobild_version: 1
-spec_digest: sha256:c9c4a5245537511708a05d7c2cebe1edcbc7089063322899da512cce4bc5c72e
-reconciled_at: '2026-06-15T00:10:44+00:00'
+spec_digest: sha256:57158603b767ae5e2b3ecd5c81075cbbf8ef6227f52d21f7dbde8a960fd765e5
+reconciled_at: '2026-06-16T19:17:49+00:00'
 summary: The core CoBILD package, MCP server, release docs, tests, packaging metadata,
-  license, and ignore rules implement the root specification.
+  license, and ignore rules implement the root specification, including the visible
+  agent-managed STATE.yaml file beside each SPEC.md.
 components:
 - name: brainstorming process guide
   status: implemented
@@ -22,6 +23,7 @@ components:
   files:
   - src/cobild/models.py
   - src/cobild/state.py
+  - STATE.yaml
 - name: reconciliation lifecycle
   status: implemented
   spec_section: Reconciliation
@@ -40,5 +42,6 @@ components:
   - LICENSE
   - .gitignore
   - pyproject.toml
+  - uv.lock
   - tests/test_cobild.py
 drift: []

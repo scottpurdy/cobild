@@ -1,6 +1,6 @@
 [project]
 name = "cobild"
-version = "0.1.0"
+version = "0.2.0"
 description = "Collaborative Brainstorming and LLM Development — spec-driven development with a brainstorming phase and agent-managed state documents"
 readme = "README.md"
 requires-python = ">=3.11"

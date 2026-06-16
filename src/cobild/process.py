@@ -5,7 +5,7 @@ PROCESS_GUIDE = """\
 
 CoBILD (Collaborative Brainstorming and LLM Development) is spec-driven
 development with two additions: a **brainstorming phase** before any
-implementation, and an **agent-managed state document** (`.state.yaml`) that
+implementation, and an **agent-managed state document** (`STATE.yaml`) that
 tracks the difference between the spec and the actual implementation —
 analogous to React's virtual DOM. The state document makes a declarative
 interface (the SPEC.md) efficient to work against: instead of re-reading the
@@ -41,7 +41,7 @@ reconciliation — never let the spec silently rot.
 After implementing, or whenever the spec or code has changed, reconcile:
 
 1. Call `check_staleness` (or `check_repo`) to see which scopes are stale.
-   A scope is stale when files changed after `.state.yaml` was written, when
+   A scope is stale when files changed after `STATE.yaml` was written, when
    SPEC.md's content no longer matches the recorded digest, or when no state
    file exists yet.
 2. For each stale scope, call `prepare_reconciliation` to get the spec text,

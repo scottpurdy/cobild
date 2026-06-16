@@ -69,7 +69,7 @@ def check_staleness(
 
     if not scope.state_path.is_file():
         report.stale = True
-        report.reasons.append("no .state.yaml yet — never reconciled")
+        report.reasons.append("no STATE.yaml yet — never reconciled")
         report.changed_files = [str(f) for f in scope_files(scope, all_scopes)]
         return report
 
@@ -78,7 +78,7 @@ def check_staleness(
         report.stale = True
         report.changed_files = [str(f) for f in changed]
         report.reasons.append(
-            f"{len(changed)} file(s) modified after .state.yaml was written"
+            f"{len(changed)} file(s) modified after STATE.yaml was written"
         )
 
     state = load_state(scope)
@@ -137,7 +137,7 @@ def prepare_reconciliation(
 
 
 def apply_reconciliation(scope: Scope, state: StateDocument | dict[str, Any]) -> Path:
-    """Validate the agent-produced state and write it as the scope's .state.yaml.
+    """Validate the agent-produced state and write it as the scope's STATE.yaml.
 
     Accepts either a StateDocument or a plain mapping (e.g. parsed from an
     MCP tool argument). The spec digest and timestamp are stamped at write

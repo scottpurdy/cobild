@@ -56,6 +56,7 @@ class TestScopes:
     def test_scope_accepts_string_directory(self, repo: Path):
         scope = Scope(str(repo))
         assert scope.spec_path == repo / "SPEC.md"
+        assert scope.state_path == repo / "STATE.yaml"
 
     def test_find_scopes_shallowest_first(self, repo: Path):
         scopes = find_scopes(repo)
@@ -70,6 +71,7 @@ class TestScopes:
         assert scope_for_path(tmp_path / "f.py", tmp_path) is None
 
     def test_scope_files_excludes_nested_scopes_and_dotdirs(self, repo: Path):
+        (repo / "STATE.yaml").write_text("summary: ignored\n")
         files = scope_files(Scope(repo))
         names = {f.relative_to(repo).as_posix() for f in files}
         assert names == {"SPEC.md", "main.py"}
@@ -104,7 +106,7 @@ class TestStaleness:
         apply_reconciliation(scope, minimal_state())
         spec = repo / "SPEC.md"
         spec.write_text("# Top spec\nNow with gadgets.\n")
-        os.utime(spec, (0, 0))  # older than state file; digest still catches it
+        os.utime(spec, (0, 0))  # older than STATE.yaml; digest still catches it
         bump_mtime(scope.state_path)
         report = check_staleness(scope)
         assert report.stale

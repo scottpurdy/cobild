@@ -9,7 +9,7 @@ implementation state file.
 - Help agents collaborate with users on a `SPEC.md` before implementation.
 - Treat every directory containing `SPEC.md` as an independently reconciled
   scope.
-- Maintain a `.state.yaml` file beside each spec that records the current
+- Maintain a `STATE.yaml` file beside each spec that records the current
   relationship between the spec and implementation.
 - Expose the workflow through a stdio MCP server that coding agents can add
   to their normal toolchain.
@@ -27,7 +27,7 @@ part of a scope.
 
 ## State Model
 
-Each scope may have a `.state.yaml` document with:
+Each scope may have a `STATE.yaml` document with:
 
 - `cobild_version`
 - `spec_digest`
@@ -40,7 +40,8 @@ Component statuses are `implemented`, `partial`, `missing`, `drifted`, and
 `extra`. Drift kinds are `missing`, `incomplete`, `divergent`, `undocumented`,
 and `stale-spec`.
 
-The state file is agent-managed. It should be regenerated when owned files
+The state file is agent-managed, checked into the repository, and intended to
+remain easy for humans to read. It should be regenerated when owned files
 change after reconciliation or when the spec digest no longer matches.
 
 ## Reconciliation

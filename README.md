@@ -7,7 +7,7 @@ CoBILD adds two habits to normal spec-driven development:
 
 1. Brainstorm before implementation. The user and agent clarify goals,
    trade-offs, constraints, and edge cases before code changes begin.
-2. Keep agent-readable state. Each spec scope has a `.state.yaml` file that
+2. Keep agent-readable state. Each spec scope has a `STATE.yaml` file that
    records how the current implementation relates to `SPEC.md`.
 
 The result is a workflow where the spec remains the durable source of intent,
@@ -78,7 +78,7 @@ Tell your coding agent to use CoBILD before it starts a feature:
 ```text
 Use the cobild MCP server for this work. Start with cobild_process, brainstorm
 the spec with me first, write or update SPEC.md when we agree, implement only
-after that, then reconcile .state.yaml before you finish.
+after that, then reconcile STATE.yaml before you finish.
 ```
 
 The intended loop is:
@@ -102,13 +102,13 @@ Example:
 ```text
 my-app/
   SPEC.md              # top-level product/system spec
-  .state.yaml          # top-level implementation state
+  STATE.yaml           # top-level implementation state
   api/
     SPEC.md            # deeper API-specific spec
-    .state.yaml        # API-specific implementation state
+    STATE.yaml         # API-specific implementation state
 ```
 
-Each `.state.yaml` records:
+Each `STATE.yaml` records:
 
 - the digest of the spec it was reconciled against
 - when reconciliation happened
@@ -116,7 +116,7 @@ Each `.state.yaml` records:
 - concrete drift between the spec and code
 
 This repository is itself a CoBILD scope; see [SPEC.md](SPEC.md) and the
-adjacent `.state.yaml` for a small self-hosted example.
+adjacent `STATE.yaml` for a small self-hosted example.
 
 ## MCP Tools
 
@@ -127,7 +127,7 @@ adjacent `.state.yaml` for a small self-hosted example.
 | `cobild_check_repo` | Check every scope for stale state. |
 | `cobild_check_staleness` | Check one scope for stale state. |
 | `cobild_prepare_reconciliation` | Return spec text, previous state, staleness info, and changed file contents. |
-| `cobild_apply_reconciliation` | Validate and write an updated `.state.yaml`. |
+| `cobild_apply_reconciliation` | Validate and write an updated `STATE.yaml`. |
 | `cobild_init_scope` | Create a new scope by writing `SPEC.md`. |
 
 The server also exposes a `brainstorm` prompt that puts an agent into

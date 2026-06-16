@@ -1,4 +1,4 @@
-"""Reading, validating, and writing ``.state.yaml`` documents."""
+"""Reading, validating, and writing ``STATE.yaml`` documents."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def spec_digest(scope: Scope) -> str:
 
 
 def load_state(scope: Scope) -> StateDocument | None:
-    """Parse the scope's .state.yaml, or None if it doesn't exist yet."""
+    """Parse the scope's STATE.yaml, or None if it doesn't exist yet."""
     if not scope.state_path.is_file():
         return None
     raw = yaml.safe_load(scope.state_path.read_text()) or {}

@@ -29,7 +29,7 @@ mcp = FastMCP(
     instructions=(
         "CoBILD spec-driven development server. Before implementing anything, "
         "call cobild_process and follow it: brainstorm with the user, capture "
-        "the result in SPEC.md, implement, then reconcile the .state.yaml "
+        "the result in SPEC.md, implement, then reconcile the STATE.yaml "
         "state documents with the cobild_* tools."
     ),
 )
@@ -49,7 +49,7 @@ def _scope(directory: str) -> Scope:
 def cobild_process() -> str:
     """The CoBILD process guide. Call this FIRST, before starting any feature
     work, to understand the brainstorming phase, how SPEC.md files are
-    organized into scopes, and how to maintain the .state.yaml state
+    organized into scopes, and how to maintain the STATE.yaml state
     documents."""
     return PROCESS_GUIDE
 
@@ -75,7 +75,7 @@ def cobild_list_scopes(root: str) -> str:
 @mcp.tool()
 def cobild_check_repo(root: str) -> str:
     """Check every scope under root for staleness. Returns, per scope,
-    whether its .state.yaml is out of date relative to file changes and the
+    whether its STATE.yaml is out of date relative to file changes and the
     spec, with reasons and the changed files. Run this after any edit to
     code or a SPEC.md."""
     return json.dumps([r.to_dict() for r in check_repo(root)], indent=2)
@@ -84,7 +84,7 @@ def cobild_check_repo(root: str) -> str:
 @mcp.tool()
 def cobild_check_staleness(directory: str) -> str:
     """Check one scope (a directory with a SPEC.md) for staleness: is its
-    .state.yaml older than the most recent file changes, or out of sync with
+    STATE.yaml older than the most recent file changes, or out of sync with
     SPEC.md content?"""
     return json.dumps(check_staleness(_scope(directory)).to_dict(), indent=2)
 

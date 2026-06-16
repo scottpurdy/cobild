@@ -1,6 +1,6 @@
 """Data models for CoBILD state tracking.
 
-The central artifact is the *state document* (``.state.yaml``), an
+The central artifact is the *state document* (``STATE.yaml``), an
 agent-managed record of how the actual implementation in a scope relates to
 its ``SPEC.md``. It plays the role React's virtual DOM plays for the real
 DOM: a cheap-to-read intermediate representation that lets the expensive
@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-STATE_FILENAME = ".state.yaml"
+STATE_FILENAME = "STATE.yaml"
 SPEC_FILENAME = "SPEC.md"
 STATE_SCHEMA_VERSION = 1
 
@@ -83,7 +83,7 @@ class Drift:
 
 @dataclass
 class StateDocument:
-    """Parsed form of a ``.state.yaml`` file."""
+    """Parsed form of a ``STATE.yaml`` file."""
 
     spec_digest: str
     reconciled_at: str
